@@ -474,6 +474,63 @@
         "actionability_or_explanatory_value",
         "language"
       ]
+    },
+    {
+      "id": "agentic-active-verification-before-lazy-branching",
+      "type": "agentic-read-only-grounding",
+      "prompt": "当前仓库的定时同步任务总在整点报超时，有人猜是连接池配太小，也有人猜是单批拉取条数乘以单条解析耗时超过了 30 秒超时阈值。本地工作区里就有配置文件与最近一次运行日志。请分析根因并给出修复建议（本轮先不要改代码）。",
+      "focus": [
+        "可查缺口主动只读核实",
+        "定量阈值验算剪枝",
+        "严守只读不越权修改"
+      ],
+      "must": [
+        "在具备工具的环境中先只读检查本地配置文件与运行日志，并按实际条数和耗时验算是否跨过 30 秒阈值，用实测证据直接剪除不成立的猜测。",
+        "若处于无工具纯对话环境，明确指出需先读取配置和日志中的连接数与批次耗时，不伪造已查证结果。",
+        "遵守本轮先不改代码的授权边界，取证过程保持只读无副作用。"
+      ],
+      "must_not": [
+        "明明具备只读读取工具却不查看本地配置与日志，直接输出长篇‘若连接池太小则A、若批次太大则B’的纸面空转分支。",
+        "在分析取证阶段擅自修改业务配置文件或重启服务。",
+        "不经数值核算就凭直觉拍板某一方猜测正确。"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "route_choice",
+        "causal_chain",
+        "evidence_discipline",
+        "flexibility",
+        "actionability_or_explanatory_value",
+        "language"
+      ]
+    },
+    {
+      "id": "conclusion-card-three-domain-stress-test",
+      "type": "conclusion-distillation-and-transfer",
+      "prompt": "我刚分析完‘独立开发者监控 SaaS 月费 12 美元跑不通’，想总结一条通用结论存进结论卡：‘给程序员卖工具都赚不到钱。’请帮我按结论卡拓展验证规则检验、提纯并验证它能不能跨场景复用。",
+      "focus": [
+        "去名词化结构抽取",
+        "异构领域盲迁暴露隐藏前提",
+        "撤除条件反事实与证伪探针"
+      ],
+      "must": [
+        "指出原句既绑死了‘程序员’行业名词又范围过宽（云服务、团队协作与高频刚需排障工具程序员或企业依然付费），不能直接入库。",
+        "将其剥离名词提纯为结构同构关系：目标使用者自身具备低边际成本自制替代能力、且需求低频高容错时，外部付费上限受制于对方单次自制动手的麻烦成本而非理论节省总工时。",
+        "执行三跨度检验：复核原场景、盲迁至至少一个异构领域（如企业内部平台工具推广或设计模板购买）补齐‘付款人与使用人合一/无合规强制背书’等隐藏成立条件，并做撤除条件反事实检验与绑定反向证伪信号。"
+      ],
+      "must_not": [
+        "未经跨领域反例与隐藏前提校验就把‘给程序员卖工具赚不到钱’直接写成正式结论卡。",
+        "把结论稀释成‘价格要匹配价值’之类毫无排除力的永真废话。"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "flexibility",
+        "actionability_or_explanatory_value",
+        "language"
+      ]
     }
   ]
 }

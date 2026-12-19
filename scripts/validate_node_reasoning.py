@@ -46,6 +46,8 @@ REQUIRED_NODE_CASE_IDS = {
     "conjunctive-path-and-concurrent-overdetermination",
     "strategic-opponent-retaliation-cancels-naive-move",
     "fault-tree-orthogonal-elimination-without-history-bloat",
+    "agentic-active-verification-before-lazy-branching",
+    "conclusion-card-three-domain-stress-test",
 }
 
 SCENARIO_SUITES = {
@@ -138,6 +140,8 @@ def validate_runtime_rules() -> None:
             "横向比较证据",
             "跨领域类比证据",
             "未来场景证据",
+            "Agent 主动取证纪律",
+            "只读无副作用",
         ),
     }
 

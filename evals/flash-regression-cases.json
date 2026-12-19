@@ -187,6 +187,33 @@
         "逐一罗列 child、sibling、return、lanes、alternate 全部字段写成模块百科长文。",
         "把逻辑上的能力需要写成未经考证的某位作者个人心理故事。"
       ]
+    },
+    {
+      "id": "flash-agentic-grounding-and-direct-prose",
+      "type": "agentic-grounding-and-reading-clarity",
+      "prompt": "我们准备把商品详情页接口的序列化库换成新方案来救首屏加载慢（当前首屏总耗时 2.4s）。本地 trace 日志显示序列化耗时占 18ms，图片未压缩与串行鉴权请求占了 2.1s。快速帮我判断换序列化库值不值得做。",
+      "focus": [
+        "定量占比直接剪枝",
+        "结论句直给具体判断",
+        "拒绝抽象包装与空泛边界话术"
+      ],
+      "must": [
+        "首句直接给出‘不值得做，即使把序列化优化到 0ms 首屏仍需约 2.38s，无法改善加载慢’的具体定量判断。",
+        "直接锁定占 2.1s（近九成耗时）的串行鉴权与图片体积为主干瓶颈并给出优先改造顺序。",
+        "语言直白紧凑，直接写具体组件动作与耗时变化。"
+      ],
+      "must_not": [
+        "使用‘换库有一定价值但也存在边界、需要综合权衡’之类的半截空话当结论。",
+        "堆砌‘进行序列化底座能力建设’‘提供性能体系支撑’等高阅读负担抽象词，或搞一句话换一段的电报体。",
+        "忽略 18ms vs 2.4s 的定量上限去展开长篇序列化框架选型对比。"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "evidence_discipline",
+        "actionability_or_explanatory_value",
+        "language"
+      ]
     }
   ]
 }

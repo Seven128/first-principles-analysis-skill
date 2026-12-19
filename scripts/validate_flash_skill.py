@@ -40,7 +40,8 @@ REQUIRED_FLASH_SECTIONS = (
 REQUIRED_FLASH_CONCEPTS = (
     "剥离输入与定根",
     "核心主干拆解",
-    "死枝短路剪枝",
+    "主动查证验算与死枝短路剪枝",
+    "能查能算绝不空转假设",
     "胜负手活叶子反证",
     "路径内组合必要条件",
     "并发冗余双因",
@@ -48,6 +49,8 @@ REQUIRED_FLASH_CONCEPTS = (
     "双向自锁闭环",
     "正交切分",
     "常识传导直接跳步折叠",
+    "句子级低负担直白表达",
+    "结论句直接给具体判断",
     "最高杠杆下一步",
     "first-principles-analysis",
 )
@@ -59,6 +62,7 @@ REQUIRED_CASE_IDS = {
     "flash-incentive-retaliation-goodhart",
     "flash-false-premise-rebuttal",
     "flash-mechanism-essence-without-ceremony",
+    "flash-agentic-grounding-and-direct-prose",
 }
 
 

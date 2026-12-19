@@ -38,10 +38,7 @@ SUBJECT_PATHS = [
 ]
 
 CONCLUSION_PATHS = [
-    "references/conclusions/利益关系链.md",
-    "references/conclusions/资源分配.md",
     "references/conclusions/反馈延迟与周期.md",
-    "references/conclusions/人的行为与情绪.md",
     "references/conclusions/信息能力与时间差.md",
     "references/conclusions/资金流向.md",
 ]
