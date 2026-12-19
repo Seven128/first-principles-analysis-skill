@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SCAN_PATHS = [
     ROOT / "SKILL.md",
+    ROOT / "skills/first-principles-analysis-flash/SKILL.md",
     ROOT / "README.md",
     ROOT / "references/core",
     ROOT / "references/writing",
@@ -33,6 +34,19 @@ RISKY = {
     "彻底解决": "说明残余风险与边界",
 }
 
+ALLOWED_PHYSICAL_PHRASES = (
+    "物理层",
+    "物理规律",
+    "物理环境",
+    "物理约束",
+    "物理限制",
+    "物理段落",
+    "物理隔离",
+    "物理和计算限制",
+    "生物、物理",
+    "生态、物理",
+)
+
 EXEMPT_HEADINGS = (
     "禁止事项",
     "不能直接假设",
@@ -42,7 +56,58 @@ EXEMPT_HEADINGS = (
     "高风险",
 )
 
-NEGATION_MARKERS = ("不", "避免", "谨慎", "禁止", "不得", "不能", "并非", "非", "警惕", "误用")
+LOCAL_QUALIFIERS = (
+    "不",
+    "非",
+    "无",
+    "未",
+    "勿",
+    "莫",
+    "避免",
+    "谨慎",
+    "禁止",
+    "严禁",
+    "防止",
+    "警惕",
+    "误用",
+    "误当",
+    "误写",
+    "是否",
+    "能否",
+    "检查",
+    "核查",
+    "确认",
+    "判断",
+    "区分",
+)
+
+MATRIX_GOVERNORS = (
+    "不得",
+    "不能",
+    "禁止",
+    "严禁",
+    "避免",
+    "防止",
+    "切勿",
+    "不要",
+    "不把",
+    "不将",
+    "不因",
+    "不为",
+    "不让",
+    "不默认",
+    "不假设",
+    "谨慎",
+    "警惕",
+    "检查",
+    "区分",
+)
+
+CONDITIONAL_PREFIXES = ("如果", "若", "假如", "当", "一旦", "即使", "虽然", "尽管")
+
+QUOTED_SPAN_RE = re.compile(r"“[^”]*”|‘[^’]*’|\"[^\"]*\"|`[^`]*`")
+SENTENCE_SPLIT_RE = re.compile(r"[。！？；|]")
+SUBCLAUSE_SPLIT_RE = re.compile(r"[，：]")
 
 
 def iter_files() -> list[Path]:
@@ -55,6 +120,51 @@ def iter_files() -> list[Path]:
     return result
 
 
+def mask_quoted_spans(text: str) -> str:
+    return QUOTED_SPAN_RE.sub(lambda m: "□" * len(m.group(0)), text)
+
+
+def is_governed_by_prior_prohibition(prior_subclauses: list[str]) -> bool:
+    for sub in prior_subclauses:
+        clean = sub.lstrip("-*0123456789.、 \t>")
+        if any(clean.startswith(prefix) for prefix in CONDITIONAL_PREFIXES):
+            # A negation inside a conditional/concessive antecedent ("如果不...") does not negate the main clause.
+            continue
+        if any(gov in clean for gov in MATRIX_GOVERNORS):
+            return True
+    return False
+
+
+def lint_line_content(line: str) -> list[tuple[str, str]]:
+    """Return (term, advice) findings for a single non-exempt markdown line."""
+    findings: list[tuple[str, str]] = []
+    masked_line = mask_quoted_spans(line)
+
+    for sentence in SENTENCE_SPLIT_RE.split(masked_line):
+        if not sentence.strip():
+            continue
+        subclauses = SUBCLAUSE_SPLIT_RE.split(sentence)
+        for idx, subclause in enumerate(subclauses):
+            for term, advice in RISKY.items():
+                if term not in subclause:
+                    continue
+                if term == "物理":
+                    # Check whether every occurrence in this subclause belongs to an allowed compound.
+                    scrubbed = subclause
+                    for phrase in ALLOWED_PHYSICAL_PHRASES:
+                        scrubbed = scrubbed.replace(phrase, "")
+                    if "物理" not in scrubbed:
+                        continue
+                pos = subclause.find(term)
+                prefix = subclause[:pos]
+                if any(marker in prefix for marker in LOCAL_QUALIFIERS):
+                    continue
+                if is_governed_by_prior_prohibition(subclauses[:idx]):
+                    continue
+                findings.append((term, advice))
+    return findings
+
+
 def lint_file(path: Path) -> list[str]:
     warnings: list[str] = []
     in_fence = False
@@ -62,34 +172,20 @@ def lint_file(path: Path) -> list[str]:
 
     for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         stripped = line.strip()
-        if stripped.startswith("```"):
+        if stripped.startswith(("```", "~~~")):
             in_fence = not in_fence
             continue
         if in_fence:
             continue
         if stripped.startswith("## ") or stripped.startswith("# "):
             exempt_section = any(name in stripped for name in EXEMPT_HEADINGS)
-        if exempt_section or any(marker in stripped for marker in NEGATION_MARKERS):
+        if exempt_section:
             continue
 
-        for term, advice in RISKY.items():
-            if term == "物理" and any(
-                phrase in line
-                for phrase in (
-                    "物理层",
-                    "物理规律",
-                    "物理环境",
-                    "物理约束",
-                    "物理和计算限制",
-                    "生物、物理",
-                    "生态、物理",
-                )
-            ):
-                continue
-            if term in line:
-                warnings.append(
-                    f"{path.relative_to(ROOT)}:{line_no}: found {term!r}; {advice}: {stripped}"
-                )
+        for term, advice in lint_line_content(line):
+            warnings.append(
+                f"{path.relative_to(ROOT)}:{line_no}: found {term!r}; {advice}: {stripped}"
+            )
     return warnings
 
 

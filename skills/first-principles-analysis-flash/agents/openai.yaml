@@ -1,0 +1,7 @@
+interface:
+  display_name: "第一性原理分析 (Flash)"
+  short_description: "零赘述轻量版：内部走完主干→剪枝→关键叶子反证，只输出核心判断、胜负手因果与高杠杆下一步"
+  default_prompt: "请使用 $first-principles-analysis-flash 分析这个问题：内部按主干→死枝剪除→决定性叶子反证走完因果树，输出时直接折叠不言自明的常识过渡，用一屏高密度篇幅给出核心判断、胜负手因果、脆弱前提边界与最高杠杆下一步。"
+
+policy:
+  allow_implicit_invocation: true

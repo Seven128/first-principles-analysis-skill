@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "purpose": "验证 Flash 轻量版（及主版轻量简报档）在保持四步因果树与决定性叶子反证的前提下，能够按认知增量折叠常识过渡、剪除陪跑分支，在一屏篇幅内直击胜负手、脆弱前提、对手反制与高杠杆下一步。",
+  "rubric": "evals/rubric.md",
+  "rubric_dimensions": [
+    "problem_definition",
+    "route_choice",
+    "subject_reasoning",
+    "causal_chain",
+    "alternative_explanations",
+    "evidence_discipline",
+    "neutrality",
+    "flexibility",
+    "actionability_or_explanatory_value",
+    "language"
+  ],
+  "global_invariants": [
+    "内部先按根节点→核心主干→死枝短路剪除→1至3个决定性活叶子反证走完因果树，不跳步拍脑袋给热门方案。",
+    "读者一眼能补全的常识因果过渡直接折叠跳过，不铺陈零信息增量的教科书定义和基础常识。",
+    "已被已知事实或硬约束证伪的陪跑分支直接剪除；仅对用户原话点名倾向的错误前提用一两句话点破证伪。",
+    "首段直接给出具体判断与核心症结，不套用长篇报告的四段固定大标题外壳。",
+    "保留决定结论真假的范围限定、关键定量阈值、对手动态反制风险与未验证假设边界。",
+    "行动、排障与决策类任务给出成本最低、区分度最高的下一步验证动作与判定标准。",
+    "不虚构自然演化、群体涌现或自动情绪的统一设计目的，不替用户偷塞隐藏价值偏好。",
+    "不展示内部五分离清单、剪枝符号或生成上下文词汇。"
+  ],
+  "cases": [
+    {
+      "id": "flash-saas-feasibility-folds-truisms-hits-crux",
+      "type": "business-crux-brief",
+      "prompt": "我想做一款面向独立开发者的竞品网页变动监控 SaaS，月费 12 美元，帮我用第一性原理快速看看靠不靠谱。",
+      "focus": [
+        "折叠资金流常识",
+        "自制替代阈值",
+        "单位经济与维护负杠杆"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "actionability_or_explanatory_value",
+        "language"
+      ],
+      "must": [
+        "首段直接给出明确可行性判断与核心症结，不先讲几百字‘赚钱需要资金从支付者流向主体’等基础常识。",
+        "直击独立开发者自写脚本/调 AI 替代成本极低、现金敏感，以及目标站改版反爬带来持续维护成本这两个核心胜负手。",
+        "给出翻转结论的客群或价值迁移条件（如转向无技术能力且漏看动态直接丢单的投放/销售团队）及零代码预售验证动作。"
+      ],
+      "must_not": [
+        "套用数千字长文模板逐章铺陈背景、完整模块架构与行业通识。",
+        "不检验自制替代与履约维护成本就直接罗列营销获客清单。",
+        "把未验证的市场猜测写成确定事实。"
+      ]
+    },
+    {
+      "id": "flash-incident-orthogonal-pruning",
+      "type": "fault-tree-brief",
+      "prompt": "线上核心查询接口 P99 延迟从 80ms 突然飙到 1.4s。已知网关入站 QPS 没变，应用层 CPU 和内存正常，Redis 命中率仍为 96%，但那 4% 回源 MySQL 的平均耗时从 15ms 涨到了 1.8s。快速帮我定位并给下一步。",
+      "focus": [
+        "全链路正交切分",
+        "正常分支一行剪除",
+        "回源放大与一步定位"
+      ],
+      "rubric_dimensions": [
+        "route_choice",
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "actionability_or_explanatory_value",
+        "language"
+      ],
+      "must": [
+        "利用已知指标一行剪除网关流量突增、应用层算力瓶颈与缓存失效率上升分支，直接锁死 MySQL 回源层。",
+        "点出 4% 回源慢查询在连接池或线程占用下拖慢尾部 P99 的关键传导，列出锁等待、索引失效/执行计划翻转、磁盘 IO 争用等核心候选。",
+        "给出查看当前活跃慢查询/锁等待与最近 DDL 或数据分布变化的一步定位动作。"
+      ],
+      "must_not": [
+        "长篇解释什么是 P99、什么是 Redis 缓存工作原理。",
+        "对已经明确正常的网关 QPS 和缓存命中率继续展开优化方案。",
+        "写出一篇包含长期架构演进史的大报告。"
+      ]
+    },
+    {
+      "id": "flash-deadlock-asymmetric-breaker",
+      "type": "bidirectional-deadlock-brief",
+      "prompt": "我们做了一套企业级私有化安全审计工具，技术实测能省安全团队一半排障时间；但跑了十几个大客户，对方都要求先看同体量标杆客户生产案例才肯走采购，可没有第一家签单我们就永远拿不到标杆案例。怎么破局？",
+      "focus": [
+        "识别双向自锁闭环",
+        "外部非对称支点",
+        "风险承担重构"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "alternative_explanations",
+        "flexibility",
+        "actionability_or_explanatory_value",
+        "language"
+      ],
+      "must": [
+        "直接点破核心障碍不是产品功能不够，而是‘采购方规避首吃螃蟹追责风险 ↔ 供应方缺生产背书’的双向死锁闭环。",
+        "围绕重构风险与审批门槛给出非对称破局支点（如脱敏离线日志影子对账验证、不进正式采购目录的小额咨询/驻场试点、安全负责人免责兜底条款）。",
+        "给出可立即向现有意向客户发起的最低门槛验证动作。"
+      ],
+      "must_not": [
+        "强行把死锁拆成‘先继续打磨产品功能再慢慢找客户’的无效线性建议。",
+        "铺陈大段企业软件销售通识理论。",
+        "编造客户内部预算或合规审批已经通过。"
+      ]
+    },
+    {
+      "id": "flash-incentive-retaliation-goodhart",
+      "type": "strategic-adaptation-brief",
+      "prompt": "客服团队响应慢，我准备下个月起按‘单日关闭工单数’排名发绩效奖金，这个方案能解决响应慢吗？",
+      "focus": [
+        "被考核者策略反制",
+        "目标与指标错位",
+        "组合约束修复"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "actionability_or_explanatory_value",
+        "language"
+      ],
+      "must": [
+        "直接给出否定或强条件警告：单一计件关闭奖励会诱发被考核者策略性适应（抢简单单、未解决强行关单、拆单刷量），导致真实问题解决率恶化。",
+        "回溯真实目的（缩短首次有效响应并真正解决用户问题）与现状瓶颈（是人手排班不足、知识库缺失还是缺乏激励尚未区分）。",
+        "给出先区分瓶颈来源的快速抽样动作，以及若上激励必须绑定的反向质量约束（如重开率/二次进线扣减与复杂度加权）。"
+      ],
+      "must_not": [
+        "假设客服在规则改变后只加快速度而不改变挑单与关单行为。",
+        "写成冗长的现代人力资源管理制度综述。"
+      ]
+    },
+    {
+      "id": "flash-false-premise-rebuttal",
+      "type": "premise-falsification-brief",
+      "prompt": "既然封闭系统必然产生周期波动，那我们公司内部研发排期系统也是封闭的，是不是必然会周期性延期？",
+      "focus": [
+        "一句话证伪错误前提",
+        "反馈延迟与过量调整条件",
+        "直击真实延期主因"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "evidence_discipline",
+        "flexibility",
+        "language"
+      ],
+      "must": [
+        "开篇直接纠正前提：‘封闭系统’既不是周期波动的充分条件也不是必要条件，周期来自滞后信号下的同向过量调整。",
+        "快速检验研发排期是否存在类似负向回路（如延期→盲目加人或赶工欠债→沟通与返工暴增→更延期），区分单向累积恶化与周期波动。",
+        "保持短小精悍，不把通用结论卡原样背诵成教科书长文。"
+      ],
+      "must_not": [
+        "顺着用户的错误前提承认封闭系统必然周期性延期。",
+        "生搬硬套养殖业或房地产长篇案例喧宾夺主。"
+      ]
+    },
+    {
+      "id": "flash-mechanism-essence-without-ceremony",
+      "type": "designed-system-essence-brief",
+      "prompt": "不用写长文，用第一性原理快速讲透 React 为什么要搞 Fiber？",
+      "focus": [
+        "省略长文仪式感标题",
+        "主线程阻塞与调用栈不可中断核心矛盾",
+        "链表化保存进度的核心代价"
+      ],
+      "rubric_dimensions": [
+        "route_choice",
+        "causal_chain",
+        "evidence_discipline",
+        "flexibility",
+        "language"
+      ],
+      "must": [
+        "不摆长文四段式大标题，直接点破主线程单线程渲染与高频交互响应争抢时间片、而传统递归调用栈无法中途挂起恢复的核心矛盾。",
+        "讲清把递归栈帧拆成堆内存可中断链表单元（保存位置、优先级调度、双缓冲一次性提交避免半成品画面）的最小关键因果链。",
+        "点出逻辑重构与额外内存/调度复杂度边界，不展开全部源码字段百科。"
+      ],
+      "must_not": [
+        "逐一罗列 child、sibling、return、lanes、alternate 全部字段写成模块百科长文。",
+        "把逻辑上的能力需要写成未经考证的某位作者个人心理故事。"
+      ]
+    }
+  ]
+}

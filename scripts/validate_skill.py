@@ -171,12 +171,13 @@ def parse_skill_frontmatter(path: Path) -> dict[str, str]:
     return values
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+def sha256_variants(path: Path) -> set[str]:
+    raw = path.read_bytes()
+    hashes = {hashlib.sha256(raw).hexdigest()}
+    if b"\r\n" in raw:
+        # Allow Windows core.autocrlf checkouts whose LF-normalized bytes match the manifest.
+        hashes.add(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest())
+    return hashes
 
 
 def validate_required_paths() -> None:
@@ -223,9 +224,10 @@ def validate_source_manifest(skip_hashes: bool = False) -> int:
             fail(f"Source manifest path does not exist: {rel}")
         if skip_hashes:
             continue
-        actual = sha256(path)
-        if actual != expected:
-            fail(f"Source hash mismatch for {rel}: expected {expected}, got {actual}")
+        actual_variants = sha256_variants(path)
+        if expected not in actual_variants:
+            raw_actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            fail(f"Source hash mismatch for {rel}: expected {expected}, got {raw_actual}")
 
     return len(files)
 

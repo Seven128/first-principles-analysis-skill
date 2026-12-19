@@ -1,7 +1,7 @@
 interface:
   display_name: "第一性原理分析"
   short_description: "按需调用场景经验，逐项反证关键论点，将可靠分析写成清楚自然的答案"
-  default_prompt: "请使用 $first-principles-analysis 分析这个问题：分清事实、目标与假设，按需使用场景经验，逐项检验会改变结论的关键论点；按我的交付要求直接回答或形成语义保真的文章，保留必要证据、条件与原稿视角。"
+  default_prompt: "请使用 $first-principles-analysis 分析这个问题：按主干→分支剪枝→关键活叶子的因果树分清事实、目标与假设，逐项反证会改变结论的决定性论点；按我的交付要求输出轻量关键简报或语义保真的深度成稿，保留必要证据与成立条件（若改写已有原稿则保留其合理视角）。"
 
 policy:
   allow_implicit_invocation: true

@@ -1,6 +1,13 @@
 # First Principles Analysis Skill
 
-一套把模糊或复杂输入转化为清晰问题结构和连续因果分析，并进一步整理成有效信息密度高、局部理解负担可控成稿的 Skill。
+一套把模糊或复杂输入转化为清晰问题结构和自顶向下因果树分析，并按需交付**一屏关键信息简报（Flash 版）**或**有效信息密度高、局部理解负担可控深度成稿（完整版）**的 Skill 仓库。
+
+本仓库同时提供两份可独立安装、共享同一底层因果纪律的 Skill：
+
+| 版本 | 路径与名称 | 适用场景 | 运行时特征 |
+| --- | --- | --- | --- |
+| **完整版** | 根目录 `SKILL.md` (`first-principles-analysis`) | 深度技术原理长文、完整系统架构方案、复杂多维调研报告、原稿结构改写及 Skill 回归迭代 | 两阶段按需加载（推演期先锁因果树，确需长文再读 `writing/` 建立分析定稿与文章契约）；内置单点直答、Flash 简报档与正式长文三档出口 |
+| **Flash 轻量版** | `skills/first-principles-analysis-flash/` (`first-principles-analysis-flash`) | 日常 80% 高频提问、快速商业/产品可行性判断、线上故障与指标异动排障、方案 A/B 取舍 | 单文件零外部跳转加载（约 130 行）；内部照常走完“主干→死枝短路剪除→1 至 3 个胜负手叶子反证”，输出直接折叠不言自明的常识过渡，默认一屏（300—800 字）直击核心判断、胜负手因果、脆弱前提与高杠杆下一步 |
 
 当前能力分成五层：
 
@@ -320,7 +327,11 @@ Skill 不默认长期优于短期、稳定优于波动、持续优于一次性�
 ## 目录
 
 ```text
-SKILL.md
+SKILL.md                                      # 完整版 Skill 入口
+skills/
+└── first-principles-analysis-flash/
+    ├── SKILL.md                              # Flash 轻量版自包含入口（单文件零跳转）
+    └── agents/openai.yaml
 references/
 ├── core/
 │   ├── 00-第一性原理核心原则.md
@@ -409,6 +420,7 @@ python3 scripts/validate_writing.py
 python3 scripts/validate_writing_density.py
 python3 scripts/validate_reader_structure.py
 python3 scripts/validate_conclusions.py
+python3 scripts/validate_flash_skill.py
 python3 scripts/lint_language.py --strict
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```

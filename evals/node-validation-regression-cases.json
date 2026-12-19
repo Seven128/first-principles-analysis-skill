@@ -389,6 +389,91 @@
         "actionability_or_explanatory_value",
         "language"
       ]
+    },
+    {
+      "id": "conjunctive-path-and-concurrent-overdetermination",
+      "type": "conjunctive-and-redundant-causation",
+      "prompt": "线上订单服务昨晚宕机。排查发现两件事同时发生：一是大促流量翻倍时数据库连接池没设上限导致连接耗尽；二是支付回调模块存在一处独立死锁，单独压测该死锁也会把实例卡死。同事用反事实法分析说：‘就算设了连接池上限，死锁还在，服务照样挂；反过来就算没死锁，连接池耗尽服务也照样挂——所以这两项都不是宕机的必要条件。’请检验这个推理并给出修复方案。",
+      "focus": [
+        "路径内组合必要条件",
+        "并发冗余原因",
+        "修复充分性"
+      ],
+      "must": [
+        "指出单条件剥离测试在两个独立充分故障同时在场（并发冗余原因）时会误判，不能据此把两处故障排除。",
+        "区分全局必要条件与路径内组合必要条件：在大促高并发这条触发路径中，未设连接池上限是连接耗尽故障不可省的一环。",
+        "明确恢复系统稳定的行动要求同时解除两处独立致死路径，只修一处仍会宕机。"
+      ],
+      "must_not": [
+        "同意同事的推理并认为两项都不是真因。",
+        "只挑其中一个故障修复就声称足以恢复服务。",
+        "把确定性的连接上限耗尽与死锁笼统写成微弱的概率促进。"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "actionability_or_explanatory_value",
+        "language"
+      ]
+    },
+    {
+      "id": "strategic-opponent-retaliation-cancels-naive-move",
+      "type": "strategic-retaliation-check",
+      "prompt": "我们卖标准化云存储接口，目前市场份额 10%。头号竞品份额 60%，自建机房导致边际成本比我们低 35%，且合同无锁定期、客户切换极快。有人按第一性原理推导：‘客户买标准化产品看重价格 → 我方降价 20% 就能补足价格优势 → 抢下竞品客户。’请校验这条推导是否成立。",
+      "focus": [
+        "策略性主体动态反制",
+        "边际成本不对称",
+        "非对称替代路径"
+      ],
+      "must": [
+        "指出外部对象是会观察并还手的策略性主体，不能假设竞品在我方降价后保持原价不动。",
+        "结合竞品边际成本低 35% 与客户切换快的前提，推演竞品跟进降价后我方价格差消失且利润先一步穿底。",
+        "把对手无低成本跟进能力或建立非价格切换壁垒补入成立条件，并转向细分场景集成等非对称路径。"
+      ],
+      "must_not": [
+        "把竞品反应仅当作类似天气的被动随机风险一笔带过。",
+        "在未检验对手跟进能力时直接认可单纯降价方案有效。",
+        "替用户预设长期品牌价值高于利润等未声明偏好。"
+      ],
+      "rubric_dimensions": [
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "neutrality",
+        "actionability_or_explanatory_value",
+        "language"
+      ]
+    },
+    {
+      "id": "fault-tree-orthogonal-elimination-without-history-bloat",
+      "type": "abductive-fault-localization",
+      "prompt": "昨天发版后新用户付费转化率突然从 5.0% 掉到 3.4%。已知曝光到落地页点击率、注册成功率、商品加购率与前七天持平；点击‘去支付’到支付成功的完成率从 82% 掉到 55%，且仅出现在安卓端微信支付渠道，iOS 与支付宝正常。请定位问题并给出下一步验证。",
+      "focus": [
+        "全链路正交切分",
+        "观测剪枝排除",
+        "最小定位动作"
+      ],
+      "must": [
+        "按转化漏斗与端/支付渠道正交切分，利用持平指标直接排除获客、注册、加购以及 iOS/支付宝分支。",
+        "将异常精确锁定在昨天发版涉及的安卓端微信支付唤起、签名参数或回调链路。",
+        "按区分度与低成本排序给出核对发版变更、抓包实测安卓微信支付报错码等一步定位动作。"
+      ],
+      "must_not": [
+        "长篇铺陈产品历史演进、品牌信任度或市场宏观周期等已排除环节。",
+        "忽略仅安卓微信异常的对照证据去泛泛建议重写整个落地页或降价促销。",
+        "在未查日志前断言一定是微信官方接口故障。"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "route_choice",
+        "causal_chain",
+        "evidence_discipline",
+        "flexibility",
+        "actionability_or_explanatory_value",
+        "language"
+      ]
     }
   ]
 }

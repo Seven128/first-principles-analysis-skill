@@ -1,6 +1,6 @@
 # Repository instructions
 
-This repository contains the `first-principles-analysis` skill.
+This repository contains the flagship `first-principles-analysis` skill (root `SKILL.md`) and its lightweight zero-hop companion skill `first-principles-analysis-flash` (`skills/first-principles-analysis-flash/SKILL.md`).
 
 ## Source hierarchy
 
@@ -27,7 +27,9 @@ Do not silently edit historical source baselines. If a source-controlled file ch
 - Keep common reasoning separate from subject-specific guidance.
 - Treat reusable methods, conditional conclusion cards, and current-task evidence as different inputs. Load product-discovery and commercialization/compliance guidance only when its conditions match; return its results to the existing reasoning chain instead of adding a second workflow.
 - When integrating external skills, record the source version, verified popularity scope, license, independent increment, and duplicate or excluded rules. Popularity is a discovery signal, not evidence that a claim is true; do not publish private project material in public provenance notes.
-- Keep complete reasoning separate from article composition.
+- Keep complete reasoning separate from article composition. Load `references/core/06-文章成稿与压缩.md` and `references/writing/` only in stage two after causal-tree reasoning is locked and only when the user needs a formal long-form article, deep report, or full system plan; use direct answers or the Flash brief tier (asymmetric information-gain pruning: fold trivial commonsense bridges, drop pruned branches, expand high-leverage cruxes) when long-form prose is not requested.
+- Execute internal reasoning top-down as a causal tree (`root unknown & hard constraints → trunk conditions or orthogonal fault-tree segments → candidate branches with immediate short-circuit pruning on hard conflicts → falsification of decisive surviving crux leaves`).
+- Before accepting a key causal or action node, classify whether it claims global necessity, path-internal conjunctive necessity, concurrent redundant overdetermination, quantitative threshold share, sufficiency, contribution, one implementation, or mere association; test counterexamples, counterfactuals, alternative paths, reverse causality, common causes, bidirectional deadlocks, and strategic opponent retaliation at a depth proportional to the node's impact.
 - For long-form delivery, materialize a semantics-locked analysis draft before composition. The draft must include the complete internal analysis task, problem structure, repaired causal chain, applicable purpose nodes, must-cover items, evidence boundaries, and must-keep / optional / must-not-infer content.
 - Keep the complete internal analysis task separate from the reader-facing question. The visible question should preserve the core unknown without concatenating supporting questions, answer catalogs, required mechanisms, or evidence provenance.
 - For designed-system explanations, the visible final-purpose node may state the object's stable role or target state; keep completion criteria and downstream mechanisms in their own nodes.
@@ -87,6 +89,7 @@ python3 scripts/validate_writing.py
 python3 scripts/validate_writing_density.py
 python3 scripts/validate_reader_structure.py
 python3 scripts/validate_conclusions.py
+python3 scripts/validate_flash_skill.py
 python3 scripts/lint_language.py --strict
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```

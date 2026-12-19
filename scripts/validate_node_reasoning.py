@@ -43,6 +43,9 @@ REQUIRED_NODE_CASE_IDS = {
     "absence-of-counterexample-is-not-proof",
     "all-decisive-claims-not-top-three",
     "general-rule-without-technical-template",
+    "conjunctive-path-and-concurrent-overdetermination",
+    "strategic-opponent-retaliation-cancels-naive-move",
+    "fault-tree-orthogonal-elimination-without-history-bloat",
 }
 
 SCENARIO_SUITES = {
@@ -126,6 +129,9 @@ def validate_runtime_rules() -> None:
             "相同机制、不同结果",
             "同一对象、不同时间",
             "历史可见选项",
+            "路径内必要条件",
+            "并发冗余原因",
+            "策略性主体的动态反制",
         ),
         EVIDENCE_RULE_PATH: (
             "历史演化证据",
