@@ -23,6 +23,7 @@ Do not silently edit historical source baselines. If a source-controlled file ch
 
 ## Change principles
 
+- Read `docs/design-context.md` before modifying runtime rules so validated tradeoffs and rejected alternatives are not reverted (never load `docs/design-context.md` during normal analysis runs).
 - Fix the most upstream reusable cause, not one example only.
 - Keep common reasoning separate from subject-specific guidance.
 - Treat reusable methods, conditional conclusion cards, and current-task evidence as different inputs. Load product-discovery and commercialization/compliance guidance only when its conditions match; return its results to the existing reasoning chain instead of adding a second workflow.

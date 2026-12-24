@@ -49,7 +49,10 @@ REQUIRED_FLASH_CONCEPTS = (
     "对面的人会怎么钻空子或还手",
     "严禁生造“浓缩黑话词”",
     "先说大白话动作，最后顺手贴术语名牌",
+    "零悬空名词",
+    "最小一圈怎么跑通",
     "上层常识两句带过，外行卡壳的细节替人拆到底",
+    "中性陈述视角",
     "用一步扣一步的连贯句子顺着说",
     "first-principles-analysis",
 )
@@ -72,6 +75,7 @@ REQUIRED_CASE_IDS = {
     "flash-agentic-grounding-and-direct-prose",
     "flash-depackage-nouns-leaf-relay-and-root-goal-guard",
     "flash-learn-technology-plain-action-before-jargon",
+    "flash-complex-system-minimal-loop-and-zero-dangling-nouns",
 }
 
 
