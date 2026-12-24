@@ -1,7 +1,7 @@
 interface:
   display_name: "第一性原理分析 (Flash)"
-  short_description: "零赘述轻量版：内部走完主干→剪枝→关键叶子反证，只输出核心判断、胜负手因果与高杠杆下一步"
-  default_prompt: "请使用 $first-principles-analysis-flash 分析这个问题：内部按主干→死枝剪除→决定性叶子反证走完因果树，输出时直接折叠不言自明的常识过渡，用一屏高密度篇幅给出核心判断、胜负手因果、脆弱前提边界与最高杠杆下一步。"
+  short_description: "零黑话轻量版：把因果从根推到底，用像明白人聊天一样通透的大白话一屏讲透"
+  default_prompt: "请使用 $first-principles-analysis-flash 分析这个问题：动笔前把因果从根推到底（能查能算的先查清），写出来时禁用生造黑话与套话，用一步扣一步的平实大白话把核心结论、事情到底怎么卡住或怎么设计出来的、易踩的坑与下一步动作讲透。"
 
 policy:
   allow_implicit_invocation: true

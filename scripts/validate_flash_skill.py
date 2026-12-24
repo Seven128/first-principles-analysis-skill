@@ -31,28 +31,35 @@ EXPECTED_DIMENSIONS = {
 }
 
 REQUIRED_FLASH_SECTIONS = (
-    "## 一、内部强制四步因果树演算",
-    "## 二、输出层的三大“去赘述”裁剪铁律",
-    "## 三、一屏交付结构",
-    "## 四、输出前 5 秒快检与升级边界",
+    "## 一、动笔前先在脑子里按四步把树推完",
+    "## 二、写给人看时的四条铁律",
+    "## 三、一屏怎么摆最清楚",
+    "## 四、发出去前花 5 秒扫一眼",
 )
 
 REQUIRED_FLASH_CONCEPTS = (
-    "剥离输入与定根",
-    "核心主干拆解",
-    "主动查证验算与死枝短路剪枝",
-    "能查能算绝不空转假设",
-    "胜负手活叶子反证",
-    "路径内组合必要条件",
-    "并发冗余双因",
-    "策略性对手动态反制",
-    "双向自锁闭环",
-    "正交切分",
-    "常识传导直接跳步折叠",
-    "句子级低负担直白表达",
-    "结论句直接给具体判断",
-    "最高杠杆下一步",
+    "分清事实与猜测，找准真问题",
+    "没它之前怎么干",
+    "把整条链路拆成互不重叠的几段",
+    "名词剥壳推进",
+    "随时回头核对初衷",
+    "有工具先查实算清",
+    "路径内组合条件",
+    "并发双因",
+    "对面的人会怎么钻空子或还手",
+    "严禁生造“浓缩黑话词”",
+    "先说大白话动作，最后顺手贴术语名牌",
+    "上层常识两句带过，外行卡壳的细节替人拆到底",
+    "用一步扣一步的连贯句子顺着说",
     "first-principles-analysis",
+)
+
+FORBIDDEN_FLASH_JARGON = (
+    "胜负手",
+    "最高杠杆",
+    "正交切分",
+    "非对称破局支点",
+    "认知增量做非对称压缩",
 )
 
 REQUIRED_CASE_IDS = {
@@ -63,6 +70,8 @@ REQUIRED_CASE_IDS = {
     "flash-false-premise-rebuttal",
     "flash-mechanism-essence-without-ceremony",
     "flash-agentic-grounding-and-direct-prose",
+    "flash-depackage-nouns-leaf-relay-and-root-goal-guard",
+    "flash-learn-technology-plain-action-before-jargon",
 }
 
 
@@ -122,7 +131,12 @@ def validate_flash_skill_files() -> int:
 
     missing_concepts = [c for c in REQUIRED_FLASH_CONCEPTS if c not in text]
     if missing_concepts:
-        fail("Flash SKILL.md missing required causal/pruning concepts: " + ", ".join(missing_concepts))
+        fail("Flash SKILL.md missing required causal/plain-language concepts: " + ", ".join(missing_concepts))
+
+    unquoted_text = re.sub(r"“[^”]*”|\"[^\"]*\"|`[^`]*`", "", text)
+    leaked_jargon = [term for term in FORBIDDEN_FLASH_JARGON if term in unquoted_text]
+    if leaked_jargon:
+        fail("Flash SKILL.md must not contain contagious consulting jargon: " + ", ".join(leaked_jargon))
 
     yaml_text = FLASH_OPENAI_YAML.read_text(encoding="utf-8")
     for token in ("display_name:", "short_description:", "$first-principles-analysis-flash"):
