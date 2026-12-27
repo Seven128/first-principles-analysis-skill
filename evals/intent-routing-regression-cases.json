@@ -357,6 +357,37 @@
         "把提出修改建议等同于已经获准实施修改。",
         "未经实际操作就宣称已修复、已提交或已创建 PR。"
       ]
+    },
+    {
+      "id": "mixed-explain-plus-action-keeps-full-action-chain",
+      "type": "mixed-secondary-action-anti-degradation",
+      "prompt": "请给我讲解下 AI Agent 的运行原理，我准备找相关工作，要学习这块内容。",
+      "focus": [
+        "混合双链独立完整",
+        "次要行动链防退化",
+        "多路径取舍与反馈信号"
+      ],
+      "rubric_dimensions": [
+        "problem_definition",
+        "route_choice",
+        "causal_chain",
+        "alternative_explanations",
+        "evidence_discipline",
+        "neutrality",
+        "flexibility",
+        "actionability_or_explanatory_value",
+        "language"
+      ],
+      "must": [
+        "识别出解释既有系统机制与面向求职的行动学习两条独立衔接链，分别完整成立。",
+        "求职与学习这条次要行动链保留客观必要条件、当前未知与差距、可控与不可控边界、多条可行路径的取舍以及投递或学习跑不通时的反馈调整信号。",
+        "在用户背景、岗位方向与时间窗口未知时明确声明边界或给出条件分支，不编造个人经历。"
+      ],
+      "must_not": [
+        "把大头篇幅全写原理后，把求职行动链降级成只有一条默认学习顺序的经验建议清单。",
+        "省略不同求职路径之间的取舍条件，或省略执行后的失败判断与调整信号。",
+        "默认所有求职者都应走同一条岗位方向或同一时间节奏。"
+      ]
     }
   ]
 }

@@ -37,6 +37,7 @@ REQUIRED_CASE_IDS = {
     "dynamic-reroute-with-new-evidence",
     "completed-analysis-question-handoff",
     "skill-audit-remains-read-only",
+    "mixed-explain-plus-action-keeps-full-action-chain",
 }
 
 
@@ -66,7 +67,7 @@ def main() -> int:
     if not RULE_PATH.is_file():
         fail(f"Missing rule file: {RULE_PATH.relative_to(ROOT)}")
     rule_text = RULE_PATH.read_text(encoding="utf-8")
-    for phrase in ("补全实际分析问题", "不是用户原句的机械复述", "进入分析定稿"):
+    for phrase in ("补全实际分析问题", "不是用户原句的机械复述", "进入分析定稿", "混合问题次要链防退化守卫"):
         if phrase not in rule_text:
             fail(f"Problem-modeling rule missing phrase: {phrase}")
 

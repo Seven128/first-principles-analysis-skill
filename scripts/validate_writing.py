@@ -210,6 +210,12 @@ def validate_runtime() -> int:
     missing_links = [rel for rel in WRITING_REFERENCES if f"`{rel}`" not in core]
     if missing_links:
         fail("Composition core does not load: " + ", ".join(missing_links))
+    if "核心推演不变量锁" not in core:
+        fail("Composition core missing top-pinned reasoning-invariant lock")
+
+    contract = (ROOT / "references/writing/00-分析定稿与文章契约.md").read_text(encoding="utf-8")
+    if "8 项轻量定稿闸门" not in contract:
+        fail("Article contract missing 8-item stage-1 gate")
 
     output_rules = (ROOT / "references/core/05-输出与表达规则.md").read_text(encoding="utf-8")
     for phrase in ("有效信息密度", "一个主要新结论", "具体主体、动作和状态变化", "完整分析任务", "读者可见问题", "分析定稿", "文章契约"):

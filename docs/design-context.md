@@ -111,8 +111,18 @@
   - **全链四向闭合核对（完整版与 Flash 版共用）**：① `当前现状` 列出的每条关键固有约束，在 `要解决的问题` 中必有明确承接（可多对一或一对一，严禁悬挂遗漏；不构成当前一阶问题的事实不提前塞进顶层现状）；② `要解决的问题` 不混入二阶派生问题与下游名词；③ `要解决的问题` 中的每一项，在 `采用的方案` 中必有明确落点（对应机制、替代路径或明示暂未解决）；④ `采用的方案` 中每项重要机制必能指明回应哪项一阶问题或哪项新状态二阶问题，并在就近位置交代代价、边界或验证方式。
 - **防劣化红线**：不得以“防偷跑二阶问题”为由漏接顶层现状里已列出的固有约束，也不得让顶层已提出的一阶问题在方案段失联。
 
+#### 决策 K：补齐核心推理链 5 处易跳过节点，实施单一信源去重瘦身与 Stage 2 推演不变量置顶锁
+
+- **触发的失效现象（实测盘点）**：
+  1. 完整版单次加载 `SKILL.md` + Stage 1 + Stage 2 达约 9.3 万字符（其中最后加载的 Stage 2 占约 3.57 万字符），且同一条排版/结构规则在 7 个文件间反复复制粘贴；写正文前最后塞入的 3.5 万字排版细则借近因效应淹没了先加载的核心推理链；
+  2. 核心推理链有 4 处节点在实跑中高频被跳过或降级：① “根问题 → 上位设计原则/替代路径取舍 → 具体机制”被跳过直接变成“卡点 → 模块”；② `04a` 反向校验与 11 项分析定稿仅靠脑内默想容易走过场；③ `A₀` 固定基线 vs `A₁/A₂` 演进基线、反向追溯三档必需分级（最小成立结构 / 稳态规模演进 / 特定场景扩展）及验证口径 `E` 容易蒸发；④ 混合问题（如“讲原理 + 求职/落地行动”）里的第二条行动链常退化成单线经验步骤清单，丢失多路径比较、控制度边界与反馈调整信号。
+- **最终取舍（单一信源地图 + 强制闸门 + 不变量锁）**：
+  - **补齐核心推理硬节点**：在 `01a` 落地 `A₀` 固定基线、不可跳过的上位设计原则与替代路径、反向追溯三档必需分级及验证口径 `E`；在 `01` 与 `03` 补混合问题次要行动链防退化守卫；在 `writing/00` 与 `SKILL.md` 设立进入 Stage 2 前必须显式闭合的 **8 项轻量定稿闸门**；在 `06` 顶部置顶 **核心推演不变量锁**，明令排版细则不得覆盖已锁定的推理链。
+  - **单一信源零损失瘦身**：明确每类规则的权威归属文件（`01a` 管目的全链、`05` 管交付/局部结论/去套话、`06` 管 Stage 2 总调度与不变量锁、`writing/00` 管定稿闸门/契约/视角、`writing/01` 管 8 条局部变换、`writing/02` 管 6 类体裁/读者/载体、`writing/03` 管 L0–L4 诊断、`writing/04` 管段落/例子/代码块/列表/去重、`writing/05` 管节点职责/4 层标题与同行分点边界、`SKILL.md` 管总控路由），去除跨文件复制粘贴的长段复述改为精准引用指针，同时保留全部独特规则、边界与示例，零有效信息损失（Flash 仍刻意保持单文件零跳转自包含）。
+- **防劣化红线**：**不得**在后续迭代中把同一条细则复制到 3 个以上运行文件造成新的指令稀释与内部冲突；**不得**删除 `06` 顶部的推演不变量锁或 `writing/00` 的 8 项定稿闸门；**不得**允许混合问题的次要行动链退化为单线建议清单。
+
 ### 3. 本次落点与回归门禁
 
 - **入口与编排**：`SKILL.md`、`skills/first-principles-analysis-flash/SKILL.md`
-- **核心与成文规则**：`references/core/01a-目的、现状、问题与方案.md`、`references/core/05-输出与表达规则.md`、`references/writing/00-分析定稿与文章契约.md`、`references/writing/02-文章任务适配.md`、`references/writing/03-成文检查.md`、`references/writing/04-信息密度、段落与例子控制.md`、`references/writing/05-结构节点、信息层级与标题.md`
-- **回归与脚本门禁**：`evals/purpose-structure-regression-cases.json`、`evals/reader-structure-regression-cases.json`、`evals/writing-density-regression-cases.json`、`evals/writing-regression-cases.json`、`evals/flash-regression-cases.json`、`scripts/validate_purpose_structure.py`、`scripts/validate_reader_structure.py`
+- **核心与成文规则**：`references/core/01-问题识别与分类.md`、`references/core/01a-目的、现状、问题与方案.md`、`references/core/03-怎么做类问题推理.md`、`references/core/05-输出与表达规则.md`、`references/core/06-文章成稿与压缩.md`、`references/writing/00-分析定稿与文章契约.md`、`references/writing/01-写作规则卡.md`、`references/writing/02-文章任务适配.md`、`references/writing/03-成文检查.md`、`references/writing/04-信息密度、段落与例子控制.md`、`references/writing/05-结构节点、信息层级与标题.md`
+- **回归与脚本门禁**：`evals/intent-routing-regression-cases.json`、`evals/purpose-structure-regression-cases.json`、`evals/reader-structure-regression-cases.json`、`evals/writing-density-regression-cases.json`、`evals/writing-regression-cases.json`、`evals/flash-regression-cases.json`、`scripts/validate_intent_routing.py`、`scripts/validate_purpose_structure.py`、`scripts/validate_reader_structure.py`
