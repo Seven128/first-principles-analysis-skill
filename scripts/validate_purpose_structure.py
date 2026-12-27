@@ -37,6 +37,7 @@ REQUIRED_CASES = {
     "natural-result-skips-purpose",
     "market-result-skips-unified-purpose",
     "decision-adapts-purpose-structure",
+    "constraint-problem-solution-full-closure",
 }
 
 REQUIRED_RULE_SECTIONS = [
@@ -86,6 +87,9 @@ def validate_rule_file() -> None:
         "这是一组稳定的语义节点，不是所有问题都必须使用的标题模板",
         "不提前写入具体模块、协议、算法和实现属性",
         "当前状态”和“要解决的问题",
+        "一阶固有问题",
+        "二阶派生问题",
+        "全链四向闭合核对",
         "每项方案必须能够指出自己处理的是哪个已经证明的问题",
         "逻辑重建与真实历史分开",
     ]

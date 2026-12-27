@@ -39,6 +39,8 @@ REQUIRED_PAIRS = {
     "purpose-target-state-before-criteria",
     "replace-suspense-heading-with-information",
     "use-bold-lead-for-compact-aspect",
+    "promote-multi-part-bullet-brick-to-h4",
+    "deduplicate-constraints-and-problem-gaps",
 }
 
 REQUIRED_RULE_SECTIONS = [
