@@ -143,6 +143,7 @@ def validate_runtime_rules() -> None:
             "未来场景证据",
             "Agent 主动取证纪律",
             "只读无副作用",
+            "查询失败不等于否定证据",
         ),
     }
 

@@ -25,6 +25,16 @@ Do not silently edit historical source baselines. If a source-controlled file ch
 
 - Read `docs/design-context.md` before modifying runtime rules so validated tradeoffs and rejected alternatives are not reverted (never load `docs/design-context.md` during normal analysis runs).
 - Fix the most upstream reusable cause, not one example only.
+
+## Iteration anti-overfitting & maintenance discipline
+
+- **先定真因再改规则**：行为或实际生成暴露问题时，先区分「单次随机波动 / 已有规则未生效或互相打架 / 真逻辑或契约缺口 / 模型能力天花板」，不把规则冲突或偶发抖动误判为“缺条文”盲目加规则，禁止为修单个案例塞特例补丁。
+- **熟题与生题分账（防隐性刷题）**：反复在同一批已知用例上“测→改→再测”通过，仅能记作“修了旧伤 / 回归未退化”，不得宣称通用泛化能力已提升；阶段性收口须用未参与本轮调参的新鲜陌生场景（零调参上下文）交叉验证，禁止把考题细节倒灌进运行规则。
+- **评测四面摊牌与静态绿灯边界**：汇报实测结果时同页并列报告「已证实变好项 / 未改善与退步副作用 / 未测或单次未复验项 / 耗时与上下文成本变化」；规则落盘、静态脚本绿灯、单测通过或同源 AI 自评均不证明真实语义生效。
+- **先减/并再加与单一信源零有损保护**：新增规则前先核查能否合并进已有公理、替代旧条、下沉对应文件或按边界拆分；任何规则只在唯一归属文件写透，其余文件仅留精准引用指针。删疑重复条款前须核对唯一目标信源已完整保留全部条件与边界，宁可略超软体积目标也不作有损压缩或压成浅白口号、加密缩写。
+- **改动前向外查联动、向内锁边界，主动淘汰过时表述**：改任意口径前先全局检索共守该口径的运行文件、脚本与回归用例同步更新，不顺手扩面改动无关规则；已被替代的旧表述在运行时直接删除不叠补丁注释（仍有效的被否决替代方案与活陷阱保留在 `docs/design-context.md`）。克制使用加粗与“严禁”，只用于违反即交付错误结果的硬门禁。
+
+## Core runtime invariants
 - Keep common reasoning separate from subject-specific guidance.
 - Treat reusable methods, conditional conclusion cards, and current-task evidence as different inputs. Load product-discovery and commercialization/compliance guidance only when its conditions match; return its results to the existing reasoning chain instead of adding a second workflow.
 - When integrating external skills, record the source version, verified popularity scope, license, independent increment, and duplicate or excluded rules. Popularity is a discovery signal, not evidence that a claim is true; do not publish private project material in public provenance notes.
