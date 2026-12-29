@@ -120,6 +120,7 @@ def validate_rule_file() -> None:
         "简短回指",
         "普通中文句子",
         "总结不重新枚举正文中的全部模块",
+        "认知门槛非对称分配篇幅",
         "读者可见问题",
     ]
     for phrase in required_phrases:
